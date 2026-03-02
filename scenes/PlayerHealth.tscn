@@ -1,0 +1,80 @@
+[gd_scene load_steps=10 format=3 uid="uid://b2d6go1ldouq7"]
+
+[ext_resource type="Texture2D" uid="uid://cw4asmo1ad3yw" path="res://assets/HUD.png" id="1_5pwaj"]
+[ext_resource type="Script" uid="uid://cs8lsf655kmg0" path="res://scripts/player_health.gd" id="1_ehrhd"]
+[ext_resource type="Texture2D" uid="uid://bfrkgcg8suaip" path="res://assets/HPBack.png" id="2_ehrhd"]
+[ext_resource type="Texture2D" uid="uid://ndi2jjgrfkgh" path="res://assets/HP.png" id="3_tvs8g"]
+[ext_resource type="Texture2D" uid="uid://c6goa2w3idew5" path="res://assets/AirBairBack.png" id="4_lmglv"]
+[ext_resource type="Texture2D" uid="uid://koauspa3r72n" path="res://assets/AirBar.png" id="5_fgfjj"]
+[ext_resource type="Texture2D" uid="uid://dt8xsq5o5o0yv" path="res://assets/SprintBarBack.png" id="6_ipxu8"]
+[ext_resource type="Texture2D" uid="uid://fk777xvisioy" path="res://assets/SprintBar.png" id="7_jrv0p"]
+[ext_resource type="PackedScene" uid="uid://cahk62hopm7b" path="res://scenes/GameOver.tscn" id="9_tvs8g"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_ehrhd")
+
+[node name="Elements" type="Node2D" parent="."]
+scale = Vector2(0.75, 0.75)
+
+[node name="Container" type="Sprite2D" parent="Elements"]
+position = Vector2(192.00002, 198.66667)
+scale = Vector2(0.9999998, 0.99999994)
+texture = ExtResource("1_5pwaj")
+
+[node name="HP" type="TextureProgressBar" parent="Elements"]
+offset_left = 148.0
+offset_top = 185.33333
+offset_right = 250.00002
+offset_bottom = 225.33333
+max_value = 8.0
+value = 8.0
+texture_under = ExtResource("2_ehrhd")
+texture_progress = ExtResource("3_tvs8g")
+texture_progress_offset = Vector2(2, 2)
+
+[node name="AIR" type="TextureProgressBar" parent="Elements"]
+offset_left = 146.66667
+offset_top = 196.0
+offset_right = 250.6667
+offset_bottom = 236.0
+value = 100.0
+texture_under = ExtResource("4_lmglv")
+texture_progress = ExtResource("5_fgfjj")
+texture_progress_offset = Vector2(2, 2)
+
+[node name="SPRINT" type="TextureProgressBar" parent="Elements"]
+offset_left = 148.0
+offset_top = 209.33334
+offset_right = 252.0
+offset_bottom = 249.33334
+value = 100.0
+texture_under = ExtResource("6_ipxu8")
+texture_progress = ExtResource("7_jrv0p")
+
+[node name="TimeElapsed" type="Label" parent="Elements"]
+offset_left = 53.333313
+offset_top = 173.33334
+offset_right = 330.6667
+offset_bottom = 181.33334
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="Instruction" type="Label" parent="Elements"]
+visible = false
+offset_left = 125.333336
+offset_top = 149.33334
+offset_right = 259.33334
+offset_bottom = 165.33334
+theme_override_font_sizes/font_size = 8
+text = "PRESS 'ENTER' TO BEGIN"
+
+[node name="FlashTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="GameOverLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="GameOver" parent="GameOverLayer" instance=ExtResource("9_tvs8g")]
+
+[connection signal="timeout" from="FlashTimer" to="." method="_on_flash_timer_timeout"]

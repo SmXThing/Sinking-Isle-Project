@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://db803yndna712"]
+
+[ext_resource type="Texture2D" uid="uid://baajk7v3lexhl" path="res://assets/platforms.png" id="1_r6ny4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jclb3"]
+texture = ExtResource("1_r6ny4")
+separation = Vector2i(1, 1)
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -0.89342403, -4, -0.89342403)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -0.89342403, -4, -0.89342403)
+1:0/0/physics_layer_0/polygon_0/one_way = true
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -0.89342403, -4, -0.89342403)
+2:1/0/physics_layer_0/polygon_0/one_way = true
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -0.89342403, -4, -0.89342403)
+1:1/0/physics_layer_0/polygon_0/one_way = true
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -0.89342403, -4, -0.89342403)
+0:1/0/physics_layer_0/polygon_0/one_way = true
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -0.89342403, -4, -0.89342403)
+1:2/0/physics_layer_0/polygon_0/one_way = true
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -0.89342403, -4, -0.89342403)
+0:2/0/physics_layer_0/polygon_0/one_way = true
+
+[sub_resource type="TileSet" id="TileSet_ayhjk"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 2048
+physics_layer_0/collision_mask = 2
+custom_data_layer_0/name = "breakbale"
+custom_data_layer_0/type = 1
+sources/2 = SubResource("TileSetAtlasSource_jclb3")
+
+[node name="Platforms" type="TileMapLayer" groups=["SolidTile"]]
+tile_set = SubResource("TileSet_ayhjk")

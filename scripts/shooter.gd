@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var shoot_timer = $ShootCooldown
 @onready var buffer_timer = $Buffer
 @onready var muzzle = $Sprite/SpawnMarker  # should be offset from center so it rotates with the enemy
+@onready var canon = $Sprite
 
 @export var quadrant: int # For starting rotation
 
@@ -22,58 +23,64 @@ var player: Node2D = null
 
 var direction_x = 0
 
-var projectile: PackedScene = preload("res://scenes/shooter_p.tscn")
+var projectile: PackedScene = preload("res://scenes/Shooter_P.tscn")
+var particles: PackedScene = preload("res://scenes/canon_particle.tscn")
+
+var dead: bool = false
 
 func _ready():
-	'''shoot_timer.wait_time = fire_rate
-	shoot_timer.timeout.connect(_shoot)
-	shoot_timer.start()
-	# Assumes player is in group "player"
-	player = get_tree().get_first_node_in_group("player")'''
 	default_rotation = const_rotation - (PI/4 + ((PI/2) * (quadrant - 1)))
 	$Sprite.global_rotation = default_rotation
+	canon.play("idle")
 
 func _physics_process(delta):
-	'''if player == null:
-		return
-
-	var dist = global_position.distance_to(player.global_position)
-	if dist > detection_radius:
-		return  # player is too far, don't track
-
-	# Rotate toward the player smoothly
-	var target_angle = global_position.direction_to(player.global_position).angle()
-	rotation = lerp_angle(rotation, target_angle, rotation_speed * delta)'''
-	if target != null && tracking:
-		$RayCastTracker.target_position = target.global_position - global_position
-		if !$RayCastTracker.is_colliding():
-			buffer_timer.stop()
-			can_shoot = true
-			var target_angle = const_rotation + (atan2($RayCastTracker.target_position.y, $RayCastTracker.target_position.x))
-			$Sprite.global_rotation = lerp_angle($Sprite.global_rotation, target_angle, rotation_speed * delta)
-			
-			if shoot_timer.is_stopped():
-				shoot_timer.start()
+	if !dead:
+		if target != null && tracking:
+			$RayCastTracker.target_position = target.global_position - global_position
+			if !$RayCastTracker.is_colliding():
+				can_shoot = true
+				var target_angle = const_rotation + (atan2($RayCastTracker.target_position.y, $RayCastTracker.target_position.x))
+				$Sprite.global_rotation = lerp_angle($Sprite.global_rotation, target_angle, rotation_speed * delta)
+				
+				if canon.animation not in ["charge_up", "shoot"]:
+					canon.play("charge_up")
+				
+				if shoot_timer.is_stopped():
+					shoot_timer.start()
+			else:
+				shoot_timer.stop()
+				$Sprite.global_rotation = lerp_angle($Sprite.global_rotation, default_rotation, rotation_speed * delta)
+				can_shoot = false
+				
+				if canon.animation not in ["idle", "charge_down"]:
+					canon.play("charge_down")
 		else:
+			shoot_timer.stop()
 			$Sprite.global_rotation = lerp_angle($Sprite.global_rotation, default_rotation, rotation_speed * delta)
-			if buffer_timer.is_stopped():
-				buffer_timer.start()
 			can_shoot = false
+			
+			if canon.animation not in ["idle", "charge_down"]:
+				canon.play("charge_down")
+	else:
+		shoot_timer.stop()
+
+func kill():
+	var instance = particles.instantiate()
+	instance.global_position = global_position
+	instance.emitting = true
+	get_owner().add_child(instance)
+	
+	dead = true
+	$Sprite/HitboxArea.queue_free()
+	$CanonBreak.play()
+	canon.play("crash")
+	$KillTimer.start()
 
 func shoot():
-	'''if player == null or projectile_scene == null:
-		return
-
-	var dist = global_position.distance_to(player.global_position)
-	if dist > detection_radius:
-		return  # don't shoot if player is out of range
-
-	var p = projectile_scene.instantiate()
-	get_parent().add_child(p)
-	p.global_position = muzzle.global_position
-	# Shoot in the direction the enemy is currently facing
-	p.direction = Vector2.RIGHT.rotated(rotation)'''
 	if can_shoot && target != null:
+		$Shoot.play()
+		canon.play("shoot")
+		
 		shoot_timer.start()
 		var distance = target.global_position - global_position
 		
@@ -81,15 +88,14 @@ func shoot():
 		instance.global_position = muzzle.global_position
 		instance.direction = distance.normalized()
 		instance.z_index = z_index - 1
-		get_parent().add_child(instance)
+		get_owner().add_child(instance)
 
 func _on_detection_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Player"):
 		tracking = true
 		if area.get_owner() is CharacterBody2D:
 			target = area.get_owner()
-		else:
-			print("ERROR")
+
 
 func _on_detection_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Player"):
@@ -100,9 +106,14 @@ func _on_shoot_cooldown_timeout() -> void:
 	shoot()
 	$ShootCooldown.start()
 
-func _on_buffer_timeout() -> void:
-	shoot_timer.stop()
-
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("PlayerProjectile"):
-		queue_free()
+		kill()
+
+func _on_sprite_animation_finished() -> void:
+	if canon.animation == "shoot":
+		canon.play("idle")
+
+
+func _on_kill_timer_timeout() -> void:
+	queue_free()

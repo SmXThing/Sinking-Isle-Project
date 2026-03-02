@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://d380l7md6orvv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1viqn"]
+size = Vector2(80, 2)
+
+[node name="WaterLimit" type="Area2D" groups=["WaterLimit"]]
+collision_layer = 256
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1viqn")
+debug_color = Color(0.6188621, 0.35578993, 1, 0.41960785)

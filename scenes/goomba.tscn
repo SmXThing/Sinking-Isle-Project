@@ -1,19 +1,38 @@
-[gd_scene load_steps=16 format=3 uid="uid://cqoffll6ihvgx"]
+[gd_scene load_steps=23 format=3 uid="uid://cqoffll6ihvgx"]
 
-[ext_resource type="Script" uid="uid://cy75ah2habujs" path="res://goomba.gd" id="1_21hcc"]
+[ext_resource type="Script" uid="uid://cy75ah2habujs" path="res://scripts/goomba.gd" id="1_21hcc"]
+[ext_resource type="Texture2D" uid="uid://id6pw6ebn8h5" path="res://assets/crash.png" id="2_5lml2"]
 [ext_resource type="Texture2D" uid="uid://cjdordppklxgy" path="res://assets/goomba.png" id="2_s1jgw"]
+[ext_resource type="Texture2D" uid="uid://bqh2q452hw2jn" path="res://assets/Eta.png" id="3_3hfl1"]
+[ext_resource type="AudioStream" uid="uid://cccxxqvfq65p2" path="res://sounds/goomba_hit.mp3" id="3_fgpj4"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l0j8n"]
-atlas = ExtResource("2_s1jgw")
-region = Rect2(1, 63, 30, 30)
+[sub_resource type="AtlasTexture" id="AtlasTexture_an03s"]
+atlas = ExtResource("2_5lml2")
+region = Rect2(1, 1, 14, 14)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5lml2"]
-atlas = ExtResource("2_s1jgw")
-region = Rect2(32, 63, 30, 30)
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuesi"]
+atlas = ExtResource("2_5lml2")
+region = Rect2(16, 1, 14, 14)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3hfl1"]
-atlas = ExtResource("2_s1jgw")
-region = Rect2(63, 63, 30, 30)
+[sub_resource type="AtlasTexture" id="AtlasTexture_s24ry"]
+atlas = ExtResource("2_5lml2")
+region = Rect2(31, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wik6j"]
+atlas = ExtResource("2_5lml2")
+region = Rect2(46, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4vmo"]
+atlas = ExtResource("2_5lml2")
+region = Rect2(61, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt8hp"]
+atlas = ExtResource("2_5lml2")
+region = Rect2(76, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6tbl"]
+atlas = ExtResource("3_3hfl1")
+region = Rect2(236, 142, 46, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1xycq"]
 atlas = ExtResource("2_s1jgw")
@@ -43,17 +62,29 @@ region = Rect2(32, 1, 30, 30)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l0j8n")
+"texture": SubResource("AtlasTexture_an03s")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5lml2")
+"texture": SubResource("AtlasTexture_vuesi")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3hfl1")
+"texture": SubResource("AtlasTexture_s24ry")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wik6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4vmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt8hp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6tbl")
 }],
 "loop": false,
 "name": &"death",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -106,6 +137,8 @@ script = ExtResource("1_21hcc")
 [node name="Sprites" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_l0j8n")
 animation = &"death"
+frame = 6
+frame_progress = 1.0
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.5)
@@ -144,6 +177,10 @@ one_shot = true
 [node name="DeathTimer" type="Timer" parent="."]
 wait_time = 0.5
 one_shot = true
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_fgpj4")
+bus = &"SFX"
 
 [connection signal="area_entered" from="HitboxArea" to="." method="_on_hitbox_area_entered"]
 [connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]

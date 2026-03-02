@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqw8v3v0jsv1v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwvjs"]
+size = Vector2(2, 96)
+
+[node name="EndTrigger" type="Area2D" groups=["LevelEnd"]]
+collision_layer = 524288
+collision_mask = 0
+
+[node name="Triggerbox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rwvjs")

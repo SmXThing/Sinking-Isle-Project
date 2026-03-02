@@ -1,0 +1,62 @@
+[gd_scene load_steps=13 format=3 uid="uid://bp6f174uk78o6"]
+
+[ext_resource type="Script" uid="uid://n6o5oxg80ca5" path="res://scripts/main_menu.gd" id="1_2nypq"]
+[ext_resource type="Texture2D" uid="uid://caohqtlbfvbju" path="res://assets/Title.png" id="1_yqorp"]
+[ext_resource type="Texture2D" uid="uid://bj8pbqpf4fkb3" path="res://assets/StartNormal.png" id="2_ow34m"]
+[ext_resource type="Texture2D" uid="uid://1k8bk3spw2yc" path="res://assets/StartPress.png" id="3_l72w3"]
+[ext_resource type="Texture2D" uid="uid://b7t3bxtd0k7va" path="res://assets/StartHover.png" id="4_826wr"]
+[ext_resource type="Texture2D" uid="uid://cfgka7qosq8ni" path="res://assets/OptionsPress.png" id="6_2nypq"]
+[ext_resource type="Texture2D" uid="uid://jbrggufu15u6" path="res://assets/OptionsButtonNormal.png" id="6_bky6r"]
+[ext_resource type="Texture2D" uid="uid://bptxdd3fxq7t6" path="res://assets/OptionsButtonHover.png" id="8_l4mxc"]
+[ext_resource type="Texture2D" uid="uid://dmyjpjxswiqhd" path="res://assets/ExitGameNormal.png" id="9_2nypq"]
+[ext_resource type="Texture2D" uid="uid://lvroh7xwvh2u" path="res://assets/ExitPress.png" id="9_5faoh"]
+[ext_resource type="Texture2D" uid="uid://555t6tcl0dhw" path="res://assets/ExitGameHover.png" id="11_bky6r"]
+[ext_resource type="AudioStream" uid="uid://c4kmarxoukoce" path="res://sounds/click.mp3" id="12_bky6r"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_2nypq")
+
+[node name="MenuGraphics" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuGraphics"]
+position = Vector2(48, 16)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_yqorp")
+
+[node name="VContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 32.0
+offset_right = 129.0
+offset_bottom = 85.0
+
+[node name="StartGame" type="TextureButton" parent="VContainer"]
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("2_ow34m")
+texture_pressed = ExtResource("3_l72w3")
+texture_hover = ExtResource("4_826wr")
+
+[node name="Options" type="TextureButton" parent="VContainer"]
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("6_bky6r")
+texture_pressed = ExtResource("6_2nypq")
+texture_hover = ExtResource("8_l4mxc")
+
+[node name="ExitGame" type="TextureButton" parent="VContainer"]
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("9_2nypq")
+texture_pressed = ExtResource("9_5faoh")
+texture_hover = ExtResource("11_bky6r")
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_bky6r")
+bus = &"SFX"
+
+[connection signal="pressed" from="VContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="VContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VContainer/ExitGame" to="." method="_on_exit_game_pressed"]

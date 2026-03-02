@@ -1,8 +1,13 @@
-[gd_scene load_steps=42 format=3 uid="uid://dor0acrk5dlmx"]
+[gd_scene load_steps=48 format=3 uid="uid://dor0acrk5dlmx"]
 
 [ext_resource type="Script" uid="uid://dfyh6wrcrq8jt" path="res://scripts/eta.gd" id="1_4gx6k"]
 [ext_resource type="Texture2D" uid="uid://bqh2q452hw2jn" path="res://assets/Eta.png" id="2_d52ut"]
+[ext_resource type="PackedScene" uid="uid://b2d6go1ldouq7" path="res://scenes/PlayerHealth.tscn" id="2_r7084"]
 [ext_resource type="Script" uid="uid://hqoxjfp3kq8f" path="res://scripts/tree_player.gd" id="3_d52ut"]
+[ext_resource type="AudioStream" uid="uid://bpby5bjwrjj02" path="res://sounds/damaged.mp3" id="5_kseyl"]
+[ext_resource type="AudioStream" uid="uid://l451dxhjg71c" path="res://sounds/dash.mp3" id="6_2sj8h"]
+[ext_resource type="AudioStream" uid="uid://burhhdtw8gam" path="res://sounds/player_splash.mp3" id="6_3ud5t"]
+[ext_resource type="AudioStream" uid="uid://ctd64mb2onp34" path="res://sounds/player_splash_muff.mp3" id="7_2sj8h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kmqw5"]
 atlas = ExtResource("2_d52ut")
@@ -339,12 +344,20 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4gx6k"]
 size = Vector2(12, 19)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7084"]
+size = Vector2(12, 6)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d52ut"]
 size = Vector2(8, 13)
 
 [node name="Eta" type="CharacterBody2D" groups=["Player"]]
 collision_layer = 0
+collision_mask = 2049
 script = ExtResource("1_4gx6k")
+
+[node name="HUD" parent="." node_paths=PackedStringArray("player", "dash_timer") instance=ExtResource("2_r7084")]
+player = NodePath("..")
+dash_timer = NodePath("../DashCooldown")
 
 [node name="Sprites" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_kwcrk")
@@ -357,14 +370,22 @@ script = ExtResource("3_d52ut")
 sprites = NodePath("../Sprites")
 
 [node name="Collision" type="CollisionShape2D" parent="."]
-visible = false
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_4gx6k")
 debug_color = Color(2.695322e-06, 0.6361956, 0.41181436, 0.41960785)
 
-[node name="HitboxArea" type="Area2D" parent="." groups=["Player"]]
+[node name="AirBoxArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 128
+
+[node name="AirBox" type="CollisionShape2D" parent="AirBoxArea"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_r7084")
+debug_color = Color(0.31597266, 0.4924513, 1, 0.41960785)
+
+[node name="HitboxArea" type="Area2D" parent="." groups=["Player", "Trigger"]]
 collision_layer = 2
-collision_mask = 28
+collision_mask = 524316
 
 [node name="Hitbox" type="CollisionShape2D" parent="HitboxArea"]
 position = Vector2(0, -0.5)
@@ -372,6 +393,7 @@ shape = SubResource("RectangleShape2D_d52ut")
 debug_color = Color(0.99742216, 0, 0.17616406, 0.41960785)
 
 [node name="PlayerCamera" type="Camera2D" parent="."]
+drag_vertical_enabled = true
 
 [node name="CoyoteTime" type="Timer" parent="."]
 wait_time = 0.1
@@ -404,11 +426,28 @@ one_shot = true
 [node name="ImmunityTimer" type="Timer" parent="."]
 one_shot = true
 
-[node name="DrainTimer" type="Timer" parent="."]
-wait_time = 0.1
+[node name="AirRegenBuffer" type="Timer" parent="."]
 one_shot = true
 
+[node name="DownTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="Damaged" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_kseyl")
+
+[node name="Dash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_2sj8h")
+volume_db = -15.0
+
+[node name="PlayerSplash" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_3ud5t")
+
+[node name="PlayerSplashMuff" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_2sj8h")
+
 [connection signal="animation_finished" from="Sprites" to="AnimPlayer" method="_on_sprites_animation_finished"]
+[connection signal="body_entered" from="AirBoxArea" to="." method="_on_air_box_area_body_entered"]
+[connection signal="body_exited" from="AirBoxArea" to="." method="_on_air_box_area_body_exited"]
 [connection signal="area_entered" from="HitboxArea" to="." method="_on_hitbox_area_area_entered"]
 [connection signal="body_entered" from="HitboxArea" to="." method="_on_hitbox_area_body_entered"]
 [connection signal="timeout" from="CoyoteTime" to="." method="_on_coyote_time_timeout"]
@@ -418,3 +457,4 @@ one_shot = true
 [connection signal="timeout" from="WallCoyoteTime" to="." method="_on_wall_coyote_time_timeout"]
 [connection signal="timeout" from="AttackCooldown" to="." method="_on_attack_cooldown_timeout"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="DownTimer" to="." method="_on_down_timer_timeout"]

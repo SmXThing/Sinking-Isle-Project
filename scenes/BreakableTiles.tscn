@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://s4tfwspg8nqr"]
+
+[ext_resource type="Texture2D" uid="uid://cml6t1uotpid4" path="res://assets/BreakableTiles.png" id="1_6tpxy"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tebma"]
+texture = ExtResource("1_6tpxy")
+separation = Vector2i(0, 1)
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:0/0/custom_data_0 = true
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:1/0/custom_data_0 = true
+
+[sub_resource type="TileSet" id="TileSet_a1oti"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 513
+physics_layer_0/collision_mask = 18
+custom_data_layer_0/name = "breakable"
+custom_data_layer_0/type = 1
+sources/1 = SubResource("TileSetAtlasSource_tebma")
+
+[node name="BreabkableTiles" type="TileMapLayer" groups=["BreakableTile"]]
+tile_set = SubResource("TileSet_a1oti")

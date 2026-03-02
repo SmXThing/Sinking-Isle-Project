@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed: float = 60.0
-@export var damage: int = 10
+@export var damage: int = 1
 @export var moving: bool = true
 
 const knockback_height: float = -150
@@ -31,6 +31,7 @@ func _physics_process(_delta):
 					direction_x *= -1
 
 func kill() -> void:
+	$Hit.play()
 	$DeathTimer.start()
 	$HitboxArea.queue_free()
 	$Sprites.play("death")

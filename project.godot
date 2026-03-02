@@ -15,9 +15,13 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="sinking_isle"
-run/main_scene="uid://efbiilpgw3qr"
+run/main_scene="uid://bvxy2wnmnq7u7"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+globals="*res://scripts/globals.gd"
 
 [display]
 
@@ -35,6 +39,15 @@ hazard=""
 Enemy=""
 Projectile=""
 Player=""
+Water=""
+WaterLimit=""
+BreakableTile=""
+Trigger=""
+LevelEnd=""
+
+[gui]
+
+theme/custom_font="uid://bxt5etrs38rah"
 
 [input]
 
@@ -73,6 +86,11 @@ SPACE={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
 ]
 }
+ESC={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
 
 [layer_names]
 
@@ -81,6 +99,7 @@ SPACE={
 2d_physics/layer_3="enemy"
 2d_physics/layer_4="hazard"
 2d_physics/layer_5="projectile"
+2d_physics/layer_20="Trigger"
 
 [rendering]
 

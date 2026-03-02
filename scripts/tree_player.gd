@@ -7,7 +7,7 @@ extends Node2D
 func _ready() -> void:
 	pass
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if !player.special_animation():
 		if player.is_on_floor():
 			if abs(player.velocity.x) > 0 && sprites.animation != "walking":

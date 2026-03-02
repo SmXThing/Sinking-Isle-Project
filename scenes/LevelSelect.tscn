@@ -1,0 +1,215 @@
+[gd_scene load_steps=18 format=3 uid="uid://bedth5v31j86o"]
+
+[ext_resource type="Script" uid="uid://b1wud8o56513v" path="res://scripts/level_select.gd" id="1_dbyaq"]
+[ext_resource type="Texture2D" uid="uid://bcm1qmdmx8omf" path="res://assets/LevelTutorialNormal.png" id="2_0t37j"]
+[ext_resource type="Texture2D" uid="uid://b2l6be2qf42xe" path="res://assets/LevelTutorialHover.png" id="3_33358"]
+[ext_resource type="Texture2D" uid="uid://cq6qn4maobicp" path="res://assets/LevelVerdantNormal.png" id="4_chx4x"]
+[ext_resource type="Texture2D" uid="uid://btbk4rmkrfk1k" path="res://assets/StarSilhouettes.png" id="4_ia1sy"]
+[ext_resource type="Texture2D" uid="uid://ctwdvoqogg7ep" path="res://assets/LeftStar.png" id="5_lfk40"]
+[ext_resource type="Texture2D" uid="uid://b7pqxh16ochkx" path="res://assets/LevelVerdantHover.png" id="5_ptr58"]
+[ext_resource type="Texture2D" uid="uid://ct7yg0jicmic2" path="res://assets/MiddleStar.png" id="6_k5t3p"]
+[ext_resource type="Texture2D" uid="uid://bjrj8246e83f5" path="res://assets/LevelUndergrowthNormal.png" id="6_md0xe"]
+[ext_resource type="Texture2D" uid="uid://uelsmijgk6gd" path="res://assets/RightStar.png" id="7_khoec"]
+[ext_resource type="Texture2D" uid="uid://dj8d04whyqcse" path="res://assets/LevelUndergrowthHover.png" id="7_p8h11"]
+[ext_resource type="Texture2D" uid="uid://c6jxscnwwmoy" path="res://assets/LevelGrottoNormal.png" id="8_j8xfq"]
+[ext_resource type="Texture2D" uid="uid://ieyo2b2y3lq4" path="res://assets/LevelGrottoHover.png" id="9_ia1sy"]
+[ext_resource type="Texture2D" uid="uid://b6cynepuvsy2q" path="res://assets/ExitNormal.png" id="10_chx4x"]
+[ext_resource type="Texture2D" uid="uid://c2uaqi46kkxiu" path="res://assets/ExitHover.png" id="11_ptr58"]
+[ext_resource type="Texture2D" uid="uid://dgji8mtvgncaq" path="res://assets/Lock.png" id="12_ptr58"]
+[ext_resource type="AudioStream" uid="uid://c4kmarxoukoce" path="res://sounds/click.mp3" id="17_lfk40"]
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dbyaq")
+
+[node name="HContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 32.0
+offset_right = 252.0
+offset_bottom = 128.0
+theme_override_constants/separation = 8
+
+[node name="Tutorial" type="TextureButton" parent="HContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_0t37j")
+texture_pressed = ExtResource("2_0t37j")
+texture_hover = ExtResource("3_33358")
+
+[node name="TutorialLab" type="Label" parent="HContainer/Tutorial"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -4.0
+offset_right = 64.0
+offset_bottom = 12.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 8
+text = "TUTORIAL"
+
+[node name="Stars" type="Node2D" parent="HContainer/Tutorial"]
+position = Vector2(24, 82)
+scale = Vector2(0.3, 0.3)
+
+[node name="StarSilhouettes" type="Sprite2D" parent="HContainer/Tutorial/Stars"]
+position = Vector2(1, 1)
+texture = ExtResource("4_ia1sy")
+
+[node name="LStar" type="Sprite2D" parent="HContainer/Tutorial/Stars"]
+position = Vector2(-39, 8)
+texture = ExtResource("5_lfk40")
+
+[node name="MStar" type="Sprite2D" parent="HContainer/Tutorial/Stars"]
+position = Vector2(1.1920929e-06, -2)
+texture = ExtResource("6_k5t3p")
+
+[node name="RStar" type="Sprite2D" parent="HContainer/Tutorial/Stars"]
+position = Vector2(40.000004, 6.000003)
+texture = ExtResource("7_khoec")
+
+[node name="Verdant" type="TextureButton" parent="HContainer"]
+layout_mode = 2
+texture_normal = ExtResource("4_chx4x")
+texture_pressed = ExtResource("4_chx4x")
+texture_hover = ExtResource("5_ptr58")
+
+[node name="VerdantLab" type="Label" parent="HContainer/Verdant"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -4.0
+offset_right = 89.0
+offset_bottom = 12.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 8
+text = "VERDANT GROVE"
+
+[node name="Stars" type="Node2D" parent="HContainer/Verdant"]
+position = Vector2(24, 82)
+scale = Vector2(0.3, 0.3)
+
+[node name="StarSilhouettes" type="Sprite2D" parent="HContainer/Verdant/Stars"]
+position = Vector2(1, 1)
+texture = ExtResource("4_ia1sy")
+
+[node name="LStar" type="Sprite2D" parent="HContainer/Verdant/Stars"]
+position = Vector2(-39, 8)
+texture = ExtResource("5_lfk40")
+
+[node name="MStar" type="Sprite2D" parent="HContainer/Verdant/Stars"]
+position = Vector2(1.1920929e-06, -2)
+texture = ExtResource("6_k5t3p")
+
+[node name="RStar" type="Sprite2D" parent="HContainer/Verdant/Stars"]
+position = Vector2(40.000004, 6.000003)
+texture = ExtResource("7_khoec")
+
+[node name="Undergrowth" type="TextureButton" parent="HContainer"]
+layout_mode = 2
+disabled = true
+texture_normal = ExtResource("6_md0xe")
+texture_pressed = ExtResource("6_md0xe")
+texture_hover = ExtResource("7_p8h11")
+
+[node name="UndergrowthLab" type="Label" parent="HContainer/Undergrowth"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 85.0
+offset_bottom = 12.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 8
+text = "UNDERGROWTH"
+
+[node name="ComingSoon" type="Label" parent="HContainer/Undergrowth"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 98.0
+offset_right = 77.0
+offset_bottom = 114.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 8
+text = "COMING SOON"
+
+[node name="Grotto" type="TextureButton" parent="HContainer"]
+layout_mode = 2
+disabled = true
+texture_normal = ExtResource("8_j8xfq")
+texture_pressed = ExtResource("8_j8xfq")
+texture_hover = ExtResource("9_ia1sy")
+
+[node name="GrottoLab" type="Label" parent="HContainer/Grotto"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -4.0
+offset_right = 95.0
+offset_bottom = 12.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 8
+text = "FLOODED GROTTO"
+
+[node name="ComingSoon" type="Label" parent="HContainer/Grotto"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 98.0
+offset_right = 77.0
+offset_bottom = 114.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 8
+text = "COMING SOON"
+
+[node name="Transit" type="AnimationPlayer" parent="."]
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 8.0
+offset_right = 184.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 8
+text = "LEVEL SELECT"
+
+[node name="Line2D" type="Line2D" parent="Label"]
+position = Vector2(0, 1)
+points = PackedVector2Array(-2, 8, 82, 8)
+width = 2.0
+
+[node name="Exit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 16.0
+focus_mode = 0
+texture_normal = ExtResource("10_chx4x")
+texture_pressed = ExtResource("10_chx4x")
+texture_hover = ExtResource("11_ptr58")
+
+[node name="Lvl2Lock" type="Sprite2D" parent="."]
+position = Vector2(173, 80)
+texture = ExtResource("12_ptr58")
+
+[node name="Lvl3Lock" type="Sprite2D" parent="."]
+position = Vector2(228, 80)
+texture = ExtResource("12_ptr58")
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_lfk40")
+bus = &"SFX"
+
+[connection signal="mouse_entered" from="HContainer/Tutorial" to="." method="_on_tutorial_mouse_entered"]
+[connection signal="mouse_exited" from="HContainer/Tutorial" to="." method="_on_tutorial_mouse_exited"]
+[connection signal="pressed" from="HContainer/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="mouse_entered" from="HContainer/Verdant" to="." method="_on_verdant_mouse_entered"]
+[connection signal="mouse_exited" from="HContainer/Verdant" to="." method="_on_verdant_mouse_exited"]
+[connection signal="pressed" from="HContainer/Verdant" to="." method="_on_verdant_pressed"]
+[connection signal="mouse_entered" from="HContainer/Undergrowth" to="." method="_on_undergrowth_mouse_entered"]
+[connection signal="mouse_exited" from="HContainer/Undergrowth" to="." method="_on_undergrowth_mouse_exited"]
+[connection signal="pressed" from="HContainer/Undergrowth" to="." method="_on_undergrowth_pressed"]
+[connection signal="mouse_entered" from="HContainer/Grotto" to="." method="_on_grotto_mouse_entered"]
+[connection signal="mouse_exited" from="HContainer/Grotto" to="." method="_on_grotto_mouse_exited"]
+[connection signal="pressed" from="HContainer/Grotto" to="." method="_on_grotto_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_x_pressed"]
